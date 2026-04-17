@@ -1,0 +1,23 @@
+claude ai par ek web Application create karna hai niche diye gaye sare points ka use karna hai eske liye ek achha sa prompt likho or samjaho kiya karna hai
+prompt advance or professional hona chahiye.
+# Ek Payment Management system create karna hai "Jainco pvt ltd" ke name se or ye dark, light or 5 different color theam me hona chahiye, very advance features ke sath professional ho
+# sara dashboard script par ho HTML 5, Java script, CSS3 etc ka use karo
+# niche diye points side bar me sab point use ho or sab ka details bhi ho 
+main dashboard
+Invoice entry
+Payment Received
+follow ups
+upcomming follow up
+follow up history
+customers
+payment cycle
+employee management
+permission manager
+email settings
+my profile
+admin panal
+
+# google sheet connect ho esle liye google script ka use ho or dummy data ka file bhi create karo
+# color mode dark, light or 5 different color theam ka option bhi ho
+# setup or deploy ka step by step bhi batao
+============================================================================================================================================================

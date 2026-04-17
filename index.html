@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jainco Pvt Ltd — Payment Management</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside id="sidebar">
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="logo-icon">J</div>
+      <div class="logo-text">
+        <h2>Jainco Pvt Ltd</h2>
+        <p>Payment Management</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">Main</div>
+
+      <div class="nav-item active" data-page="dashboard">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="sidebar-section-title">Transactions</div>
+
+      <div class="nav-item" data-page="invoice-entry">
+        <i class="fa-solid fa-file-invoice"></i>
+        <span>Invoice Entry</span>
+      </div>
+
+      <div class="nav-item" data-page="payment-received">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Payment Received</span>
+      </div>
+
+      <div class="sidebar-section-title">Follow Ups</div>
+
+      <div class="nav-item" data-page="follow-ups">
+        <i class="fa-solid fa-phone-volume"></i>
+        <span>Follow Ups</span>
+        <span class="nav-badge" id="badge-followups">0</span>
+      </div>
+
+      <div class="nav-item" data-page="upcoming-followups">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Upcoming Follow Ups</span>
+      </div>
+
+      <div class="nav-item" data-page="followup-history">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Follow Up History</span>
+      </div>
+
+      <div class="sidebar-section-title">Management</div>
+
+      <div class="nav-item" data-page="customers">
+        <i class="fa-solid fa-users"></i>
+        <span>Customers</span>
+      </div>
+
+      <div class="nav-item" data-page="payment-cycle">
+        <i class="fa-solid fa-rotate"></i>
+        <span>Payment Cycle</span>
+      </div>
+
+      <div class="sidebar-section-title">Admin</div>
+
+      <div class="nav-item" data-page="employee-management">
+        <i class="fa-solid fa-user-tie"></i>
+        <span>Employee Management</span>
+      </div>
+
+      <div class="nav-item" data-page="permission-manager">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Permission Manager</span>
+      </div>
+
+      <div class="nav-item" data-page="email-settings">
+        <i class="fa-solid fa-envelope-open-text"></i>
+        <span>Email Settings</span>
+      </div>
+
+      <div class="nav-item" data-page="my-profile">
+        <i class="fa-solid fa-circle-user"></i>
+        <span>My Profile</span>
+      </div>
+
+      <div class="nav-item" data-page="admin-panel">
+        <i class="fa-solid fa-gear"></i>
+        <span>Admin Panel</span>
+      </div>
+    </nav>
+
+    <!-- Footer User Info -->
+    <div class="sidebar-footer">
+      <div class="emp-avatar" id="sidebar-avatar">AJ</div>
+      <div class="emp-info">
+        <p id="sidebar-name">Arjun Jain</p>
+        <p id="sidebar-role">Super Admin</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN WRAPPER ═══ -->
+  <div id="main-wrapper">
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav id="navbar">
+      <!-- Toggle Sidebar -->
+      <button class="nav-toggle-btn" id="sidebarToggle" title="Toggle Sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Breadcrumb / Page Title -->
+      <div class="navbar-breadcrumb">
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle">Welcome back, Arjun! Here's what's happening today.</p>
+      </div>
+
+      <!-- Search -->
+      <div class="navbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="globalSearch" placeholder="Search customers, invoices...">
+      </div>
+
+      <div class="navbar-actions">
+        <!-- Notifications -->
+        <button class="nav-action-btn" id="notifBtn" title="Notifications">
+          <i class="fa-solid fa-bell"></i>
+          <span class="nav-badge-dot"></span>
+        </button>
+
+        <!-- Theme Switcher -->
+        <div class="theme-switcher-wrap">
+          <button class="nav-action-btn" id="themeToggleBtn" title="Change Theme">
+            <i class="fa-solid fa-palette"></i>
+          </button>
+          <div class="theme-dropdown" id="themeDropdown">
+            <h4>Choose Theme</h4>
+            <div class="theme-option" data-theme="light">
+              <div class="theme-dot" style="background:#f5f6fa;border-color:#3b82f6"></div>
+              <span>Light</span>
+            </div>
+            <div class="theme-option" data-theme="dark">
+              <div class="theme-dot" style="background:#1e293b;border-color:#60a5fa"></div>
+              <span>Dark</span>
+            </div>
+            <div class="theme-option" data-theme="ocean">
+              <div class="theme-dot" style="background:#0c2d4a;border-color:#38bdf8"></div>
+              <span>Ocean Blue</span>
+            </div>
+            <div class="theme-option" data-theme="forest">
+              <div class="theme-dot" style="background:#052e16;border-color:#4ade80"></div>
+              <span>Forest Green</span>
+            </div>
+            <div class="theme-option" data-theme="purple">
+              <div class="theme-dot" style="background:#1e0a3c;border-color:#a78bfa"></div>
+              <span>Royal Purple</span>
+            </div>
+            <div class="theme-option" data-theme="sunset">
+              <div class="theme-dot" style="background:#431407;border-color:#fb923c"></div>
+              <span>Sunset Orange</span>
+            </div>
+            <div class="theme-option" data-theme="rose">
+              <div class="theme-dot" style="background:#4c0519;border-color:#fb7185"></div>
+              <span>Rose Gold</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Menu -->
+        <div class="nav-user" id="navUser">
+          <div class="nav-avatar" id="nav-avatar">AJ</div>
+          <div class="nav-user-info">
+            <p id="nav-username">Arjun Jain</p>
+            <p id="nav-role">Super Admin</p>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══ CONTENT AREA ═══ -->
+    <main id="content-area">
+      <!-- Injected by JS modules -->
+      <div id="page-content" class="page-enter"></div>
+    </main>
+
+  </div><!-- end main-wrapper -->
+</div><!-- end app -->
+
+<!-- ═══ TOAST CONTAINER ═══ -->
+<div id="toast-container"></div>
+
+<!-- ═══ MODAL CONTAINER ═══ -->
+<div id="modal-container"></div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script src="config.js"></script>
+<script src="dummyData.js"></script>
+<script src="modules/dashboard.js"></script>
+<script src="modules/invoices.js"></script>
+<script src="modules/payments.js"></script>
+<script src="modules/followups.js"></script>
+<script src="modules/customers.js"></script>
+<script src="modules/paymentCycle.js"></script>
+<script src="modules/employees.js"></script>
+<script src="modules/permissions.js"></script>
+<script src="modules/emailSettings.js"></script>
+<script src="modules/profile.js"></script>
+<script src="modules/adminPanel.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
